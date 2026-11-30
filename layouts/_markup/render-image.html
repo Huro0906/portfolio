@@ -1,0 +1,15 @@
+{{- $alt := .PlainText -}}
+{{- with .Page.Resources.Get .Destination -}}
+  {{- $img := . -}}
+  {{- if gt .Width 1600 -}}{{- $img = .Resize "1600x webp q85" -}}{{- else -}}{{- $img = .Process "webp q85" -}}{{- end -}}
+  {{- if $.IsBlock -}}
+<figure>
+  <a href="{{ .RelPermalink }}" target="_blank" rel="noopener"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async"></a>
+  {{- with $.Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
+  {{- else -}}
+<img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" loading="lazy">
+  {{- end -}}
+{{- else -}}
+  {{- errorf "이미지 %q 를 페이지 번들에서 찾지 못했습니다: %s" .Destination .Page.File.Path -}}
+{{- end -}}

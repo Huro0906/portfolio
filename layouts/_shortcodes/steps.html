@@ -1,0 +1,2 @@
+{{/* 번호가 붙은 단계 목록. 사용법: {{< steps >}} 1. 단계 ... {{< /steps >}} */}}
+<div class="steps">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>

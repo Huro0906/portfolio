@@ -1,0 +1,5 @@
+{{/* 장애 기록. 사용법: {{< incident title="제목" >}} 마크다운 본문 {{< /incident >}} */}}
+<section class="incident">
+  <p class="incident-head"><span>INCIDENT</span>{{ with .Get "title" }}{{ . | markdownify }}{{ end }}</p>
+  <div class="incident-body">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+</section>

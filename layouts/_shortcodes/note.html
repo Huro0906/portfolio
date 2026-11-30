@@ -1,0 +1,2 @@
+{{/* 본문 옆에 덧붙이는 짧은 메모. 사용법: {{< note >}} 마크다운 {{< /note >}} */}}
+<aside class="note">{{ .Inner | .Page.RenderString (dict "display" "block") }}</aside>

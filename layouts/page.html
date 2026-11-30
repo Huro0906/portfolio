@@ -1,0 +1,42 @@
+{{ define "main" }}
+<article class="project">
+  <header class="band">
+    <div class="wrap project-hero">
+      <a class="back" href="{{ site.Home.RelPermalink }}">← 목록</a>
+      <p class="eyebrow">{{ .Params.project }}</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.summary }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ with .Params.links }}
+      <ul class="links">
+        {{ range . }}<li><a href="{{ .url }}" rel="noopener">{{ .label }} ↗</a></li>{{ end }}
+      </ul>
+      {{ end }}
+    </div>
+  </header>
+
+  <section class="wrap">
+    <dl class="facts">
+      {{ with .Params.period }}<div><dt>기간</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.team }}<div><dt>팀</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.role }}<div><dt>역할</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.stack }}<div class="facts-wide"><dt>기술</dt><dd><ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd></div>{{ end }}
+    </dl>
+
+    {{ with .Params.metrics }}
+    <dl class="metrics">
+      {{ range . }}<div><dt>{{ .value }}</dt><dd>{{ .label }}</dd></div>{{ end }}
+    </dl>
+    {{ end }}
+  </section>
+
+  <div class="wrap project-layout">
+    <div class="prose">{{ .Content }}</div>
+    {{ if .TableOfContents }}
+    <aside class="toc" aria-label="목차">
+      <p>목차</p>
+      {{ .TableOfContents }}
+    </aside>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

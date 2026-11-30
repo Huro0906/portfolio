@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="band">
+  <div class="wrap hero">
+    <p class="eyebrow">{{ site.Params.role }}</p>
+    <h1>{{ site.Params.name }}</h1>
+    <p class="lead">{{ site.Params.description }}</p>
+    <div class="hero-body">{{ .Content }}</div>
+    <div class="hero-links">
+      {{ with site.Params.github }}<a class="btn" href="{{ . }}" rel="noopener">GitHub ↗</a>{{ end }}
+      {{ with site.Params.blog }}<a class="btn" href="{{ . }}" rel="noopener">Blog ↗</a>{{ end }}
+      {{ with site.Params.email }}<a class="btn" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="wrap projects">
+  <h2 class="label">Projects</h2>
+  <ol class="rows">
+    {{ range (where site.RegularPages "Section" "projects").ByWeight }}
+      {{ partial "project-row.html" . }}
+    {{ end }}
+  </ol>
+</section>
+{{ end }}

@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="wrap projects page-top">
+  <h1 class="label">{{ .Title }}</h1>
+  <ol class="rows">
+    {{ range .Pages.ByWeight }}{{ partial "project-row.html" . }}{{ end }}
+  </ol>
+</section>
+{{ end }}

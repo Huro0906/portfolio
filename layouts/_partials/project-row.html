@@ -1,0 +1,11 @@
+<li class="row">
+  <a href="{{ .RelPermalink }}">
+    <span class="row-meta">{{ .Params.project }}<br>{{ .Params.period }}</span>
+    <span class="row-main">
+      <span class="row-title">{{ .Title }}</span>
+      <span class="row-summary">{{ .Params.summary }}</span>
+      {{ with .Params.stack }}<span class="tags">{{ range first 8 . }}<span>{{ . }}</span>{{ end }}</span>{{ end }}
+    </span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>

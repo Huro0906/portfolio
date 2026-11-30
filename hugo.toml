@@ -1,0 +1,36 @@
+# 로컬에서는 루트(http://localhost:1313/)로 연다. 배포 주소는 GitHub Actions가 빌드할 때 --baseURL 로 넣는다.
+baseURL = '/'
+locale = 'ko-kr'
+timeZone = 'Asia/Seoul'
+title = '김시원 · DevOps 포트폴리오'
+hasCJKLanguage = true
+capitalizeListTitles = false
+disableKinds = ['taxonomy', 'term', 'rss', 'sitemap']
+
+[params]
+  name = '김시원'
+  role = 'DevOps Engineer'
+  description = 'AWS 인프라와 배포 파이프라인을 만들고 운영합니다.'
+  github = 'https://github.com/huro0906'
+  blog = 'https://huro0906.github.io/'
+  # 공개해도 되는 연락용 메일 주소를 넣으면 홈에 표시합니다.
+  email = ''
+
+[markup.goldmark.renderer]
+  # 본문에 쓴 <details>, <br> 같은 HTML 태그를 그대로 출력합니다.
+  unsafe = true
+
+[markup.goldmark.parser.attribute]
+  title = true
+  block = true
+
+[markup.highlight]
+  noClasses = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2
+
+[markup.goldmark.parser]
+  # 단독으로 쓴 이미지를 <p>로 감싸지 않아서, 이미지 렌더 훅이 <figure>를 출력할 수 있게 한다.
+  wrapStandAloneImageWithinParagraph = false

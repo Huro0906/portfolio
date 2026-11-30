@@ -1,0 +1,7 @@
+{{- /* 외부 링크는 새 탭으로 열고 ↗ 표시를 붙인다. 본문 안 링크(#incidents 등)는 그대로 둔다. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $external := and $u.IsAbs (ne $u.Host (urls.Parse site.BaseURL).Host) -}}
+<a href="{{ .Destination | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if $external }} class="ext" target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /* 줄바꿈 없이 끝낸다 */ -}}

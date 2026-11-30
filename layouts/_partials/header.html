@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Params.name }}</a>
+    <nav class="header-nav">
+      {{ with site.Params.github }}<a href="{{ . }}" rel="noopener">GitHub</a>{{ end }}
+      {{ with site.Params.blog }}<a href="{{ . }}" rel="noopener">Blog</a>{{ end }}
+      <button class="theme-toggle" type="button" aria-label="라이트·다크 모드 전환">◐</button>
+    </nav>
+  </div>
+</header>
